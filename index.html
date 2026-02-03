@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>💖 Valentine Surprise 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', 'Comic Sans MS', sans-serif;
+      background: linear-gradient(135deg, #ffdde9, #fff6fb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px 50px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+      max-width: 420px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #ff4d88;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.15s ease;
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+      left: 50%;
+      transform: translateX(-120px);
+    }
+
+    #no {
+      background: #e5e5e5;
+      color: #777;
+      left: 50%;
+      transform: translateX(40px);
+    }
+
+    #scene {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 320px;
+      margin-top: 20px;
+    }
+
+    .character {
+      width: 120px;
+      position: absolute;
+      bottom: 20px;
+      animation: bounce 1.6s infinite ease-in-out;
+    }
+
+    .penguin { left: 15%; }
+    .dog { right: 15%; animation-delay: 0.3s; }
+
+    .final-text {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #ff4d88;
+      font-weight: 600;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 3s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.5); opacity: 0; }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      animation: confettiFall 3s linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(340px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_8c8b0e8c5c.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1 id="question">Maggie, will you be my Valentine? 💕</h1>
+
+    <div class="buttons" id="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 🙃</button>
+    </div>
+
+    <div id="scene">
+      <!-- Custom cartoon penguin -->
+      <svg class="character penguin" viewBox="0 0 200 200">
+        <circle cx="100" cy="110" r="70" fill="#2b2b2b" />
+        <ellipse cx="100" cy="130" rx="45" ry="55" fill="#ffffff" />
+        <circle cx="80" cy="90" r="8" fill="#fff" />
+        <circle cx="120" cy="90" r="8" fill="#fff" />
+        <circle cx="82" cy="92" r="4" fill="#000" />
+        <circle cx="122" cy="92" r="4" fill="#000" />
+        <polygon points="100,105 90,120 110,120" fill="#ffb703" />
+      </svg>
+
+      <!-- Custom cartoon dog -->
+      <svg class="character dog" viewBox="0 0 200 200">
+        <circle cx="100" cy="110" r="65" fill="#c68642" />
+        <ellipse cx="75" cy="80" rx="18" ry="30" fill="#a9713a" />
+        <ellipse cx="125" cy="80" rx="18" ry="30" fill="#a9713a" />
+        <circle cx="85" cy="105" r="8" fill="#000" />
+        <circle cx="115" cy="105" r="8" fill="#000" />
+        <circle cx="100" cy="120" r="6" fill="#000" />
+        <path d="M90 135 Q100 145 110 135" stroke="#000" stroke-width="4" fill="none" />
+      </svg>
+
+      <div class="final-text">Best decision ever 🥰</div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const buttons = document.getElementById('buttons');
+    const scene = document.getElementById('scene');
+    const question = document.getElementById('question');
+    const music = document.getElementById('music');
+
+    function moveNoButton() {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 80 - 40;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      buttons.style.display = 'none';
+      question.textContent = 'YAY!!! 💘';
+      scene.style.display = 'block';
+      music.play();
+      launchHearts();
+      launchConfetti();
+    });
+
+    function launchHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '💖';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.bottom = '0px';
+        scene.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }, 400);
+    }
+
+    function launchConfetti() {
+      setInterval(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+        scene.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }, 120);
+    }
+  </script>
+</body>
+</html>
